@@ -301,7 +301,7 @@ export default function App() {
               ) : (
                 <div className="mt-5 grid grid-cols-2 gap-3">
                   {/* Selects + Inputs */}
-                  <label className="text-xs font-bold text-white/70">
+                  <label className="text-md font-bold text-white/70">
                     Type
                     <select
                       value={tx.transaction_type}
@@ -313,7 +313,7 @@ export default function App() {
                     </select>
                   </label>
 
-                  <label className="text-xs font-bold text-white/70">
+                  <label className="text-md font-bold text-white/70">
                     Amount
                     <input
                       type="number"
@@ -323,7 +323,7 @@ export default function App() {
                     />
                   </label>
 
-                  <label className="text-xs font-bold text-white/70">
+                  <label className="text-md font-bold text-white/70">
                     Sender ID
                     <input
                       value={tx.sender_id}
@@ -332,7 +332,7 @@ export default function App() {
                     />
                   </label>
 
-                  <label className="text-xs font-bold text-white/70">
+                  <label className="text-md font-bold text-white/70">
                     Receiver ID
                     <input
                       value={tx.receiver_id}
@@ -341,7 +341,7 @@ export default function App() {
                     />
                   </label>
 
-                  <label className="text-xs font-bold text-white/70">
+                  <label className="text-md font-bold text-white/70">
                     OldBal Sender
                     <input
                       type="number"
@@ -351,7 +351,7 @@ export default function App() {
                     />
                   </label>
 
-                  <label className="text-xs font-bold text-white/70">
+                  <label className="text-md font-bold text-white/70">
                     NewBal Sender
                     <input
                       type="number"
@@ -361,7 +361,7 @@ export default function App() {
                     />
                   </label>
 
-                  <label className="text-xs font-bold text-white/70">
+                  <label className="text-md font-bold text-white/70">
                     OldBal Receiver
                     <input
                       type="number"
@@ -371,7 +371,7 @@ export default function App() {
                     />
                   </label>
 
-                  <label className="text-xs font-bold text-white/70">
+                  <label className="text-md font-bold text-white/70">
                     NewBal Receiver
                     <input
                       type="number"
@@ -381,7 +381,7 @@ export default function App() {
                     />
                   </label>
 
-                  <label className="text-xs font-bold text-white/70">
+                  <label className="text-md font-bold text-white/70">
                     Step (time)
                     <input
                       type="number"
@@ -391,7 +391,7 @@ export default function App() {
                     />
                   </label>
 
-                  <label className="text-xs font-bold text-white/70">
+                  <label className="text-md font-bold text-white/70">
                     Province
                     <input
                       value={tx.sender_home_province}
