@@ -3,10 +3,9 @@ import axios from "axios";
 
 const API = "http://127.0.0.1:8000";
 
-// Put your logo here:
+
 import logo from "./assets/TrustiPay.png";
 
-// ---- Small UI helpers ----
 function Badge({ text }) {
   const cls = {
     APPROVE: "bg-emerald-500/90 text-white",
@@ -79,14 +78,14 @@ function StagePill({ active, title, subtitle, status }) {
 }
 
 export default function App() {
-  // Data
+
   const [cases, setCases] = useState(null); // {APPROVE, OTP, BLOCK}
   const [selectedKey, setSelectedKey] = useState("APPROVE");
   const [tx, setTx] = useState(null); // payload to /api/score
   const [result, setResult] = useState(null); // scored result (demo case or live)
   const [stageIndex, setStageIndex] = useState(0);
 
-  // UI
+  
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -97,7 +96,7 @@ export default function App() {
     const c = await axios.get(`${API}/api/demo/cases`);
     setCases(c.data);
 
-    // default select approve
+    
     const demo = c.data["APPROVE"];
     setSelectedKey("APPROVE");
     setTx({ ...demo.collected_inputs });
@@ -135,14 +134,13 @@ export default function App() {
       await axios.post(`${API}/api/otp/verify`, null, {
         params: { transaction_id: result.transaction_id, success },
       });
-      // Reload current tx from history endpoint if you have it
-      // (Optional) If you don't have /api/history/:id, skip this.
+    
       if (result?.transaction_id) {
         try {
           const r = await axios.get(`${API}/api/history/${result.transaction_id}`);
           setResult(r.data);
         } catch {
-          // ignore
+      
         }
       }
     } catch (e) {
@@ -158,7 +156,7 @@ export default function App() {
   const stage = stages[stageIndex] || null;
   const scores = result?.scores || null;
 
-  // ---- Decision meter helpers ----
+ 
   const tReview = scores?.thresholds?.T_review ?? 0;
   const tBlock = scores?.thresholds?.T_block ?? 1;
   const finalScore = scores?.final_score ?? 0;
@@ -169,7 +167,7 @@ export default function App() {
   const pctBlock = clampPct(tBlock);
   const pctFinal = clampPct(finalScore);
 
-  // ---- stage labels (human friendly) ----
+ 
   const stageCards = useMemo(() => {
     const fallback = [
       { title: "Stage 1 — Inputs", subtitle: "Collect transaction + context", status: "OK" },
@@ -180,7 +178,7 @@ export default function App() {
     ];
     if (!stages?.length) return fallback;
 
-    // Map incoming stage objects to nicer titles
+  
     return stages.map((s, i) => {
       const name = String(s?.name || "");
       const stageNum = s?.stage ?? i + 1;
@@ -232,11 +230,11 @@ export default function App() {
       <header className="relative mx-auto flex w-full max-w-none items-center justify-between px-6 py-5">
         <div>
           <div className="text-4xl p-2 font-black tracking-tight text-white">
-            Fraud Detection Demo
+            Fraud Detection Component Demo
           </div>
         </div>
 
-        {/* Logo slot (drop your logo into frontend/public/logo.png) */}
+    
         <div className="flex items-center gap-3">
           <div className="hidden sm:block text-right">
           </div>
@@ -255,23 +253,23 @@ export default function App() {
           </div>
         )}
 
-        {/* Top buttons (keep like you asked) */}
+     
         <div className="mb-5 flex flex-wrap gap-3">
           <button
             onClick={() => loadDemo("APPROVE")}
-            className="rounded-2xl bg-emerald-400 px-4 py-3 text-xl font-black text-emerald-100 ring-1 ring-emerald-300/20 hover:bg-emerald-400/25"
+            className="rounded-2xl bg-emerald-400/20 px-4 py-3 text-sm font-black text-emerald-100 ring-1 ring-emerald-300/20 hover:bg-emerald-400/25"
           >
             APPROVE Transaction
           </button>
           <button
             onClick={() => loadDemo("OTP")}
-            className="rounded-2xl bg-amber-400 px-4 py-3 text-xl font-black text-amber-100 ring-1 ring-amber-300/20 hover:bg-amber-400/25"
+            className="rounded-2xl bg-amber-400/20 px-4 py-3 text-sm font-black text-amber-100 ring-1 ring-amber-300/20 hover:bg-amber-400/25"
           >
             CHALLENGED Transaction
           </button>
           <button
             onClick={() => loadDemo("BLOCK")}
-            className="rounded-2xl bg-rose-400 px-4 py-3 text-xl font-black text-rose-100 ring-1 ring-rose-300/20 hover:bg-rose-400/25"
+            className="rounded-2xl bg-rose-400/20 px-4 py-3 text-sm font-black text-rose-100 ring-1 ring-rose-300/20 hover:bg-rose-400/25"
           >
             BLOCK Transaction
           </button>
@@ -285,10 +283,9 @@ export default function App() {
           </button>
         </div>
 
-        {/* Horizontal scroll layout */}
         <div className="w-full overflow-x-auto pb-3">
           <div className="min-w-[1280px] grid grid-cols-3 gap-4">
-            {/* LEFT: Inputs */}
+      
             <section className="rounded-3xl bg-white/6 p-5 ring-1 ring-white/10 backdrop-blur">
               <div className="flex items-center justify-between">
                 <h3 className="text-xl font-black text-white">1) Collected Inputs</h3>
@@ -300,7 +297,7 @@ export default function App() {
                 <div className="mt-6 text-white/60">Loading...</div>
               ) : (
                 <div className="mt-5 grid grid-cols-2 gap-3">
-                  {/* Selects + Inputs */}
+                
                   <label className="text-xs font-bold text-white/70">
                     Type
                     <select
