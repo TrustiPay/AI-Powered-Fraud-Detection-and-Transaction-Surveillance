@@ -379,16 +379,6 @@ export default function App() {
                   </label>
 
                   <label className="text-xs font-bold text-white/70">
-                    Step (time)
-                    <input
-                      type="number"
-                      value={tx.step}
-                      onChange={(e) => setField("step", Number(e.target.value))}
-                      className="mt-1 w-full rounded-xl bg-white/10 px-3 py-2 text-sm text-white ring-1 ring-white/10 outline-none focus:ring-2 focus:ring-cyan-300/40"
-                    />
-                  </label>
-
-                  <label className="text-xs font-bold text-white/70">
                     Province
                     <input
                       value={tx.sender_home_province}
