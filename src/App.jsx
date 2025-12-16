@@ -432,7 +432,7 @@ export default function App() {
                     </select>
                   </label>
 
-                  <label className="text-xs font-bold text-white/70">
+                  <label className="text-md font-bold text-white/70">
                     Location Changed (0/1)
                     <input
                       type="number"
@@ -442,7 +442,7 @@ export default function App() {
                     />
                   </label>
 
-                  <label className="text-xs font-bold text-white/70">
+                  <label className="text-md font-bold text-white/70">
                     Device Changed (0/1)
                     <input
                       type="number"
@@ -452,7 +452,7 @@ export default function App() {
                     />
                   </label>
 
-                  <label className="text-xs font-bold text-white/70">
+                  <label className="text-md font-bold text-white/70">
                     New Device Flag (0/1)
                     <input
                       type="number"
@@ -529,7 +529,7 @@ export default function App() {
               </div>
             </section>
 
-            {/* RIGHT: Decision proof + measure line */}
+            
             <section className="rounded-3xl bg-white/6 p-5 ring-1 ring-white/10 backdrop-blur">
               <div className="flex items-center justify-between">
                 <h3 className="text-xl font-black text-white">3) Decision Proof</h3>
@@ -576,7 +576,7 @@ export default function App() {
                     />
                   </div>
 
-                  {/* Measure Line (Decision Meter) */}
+                  
                   <div className="mt-4 rounded-2xl bg-white/8 p-4 ring-1 ring-white/10">
                     <div className="flex items-center justify-between">
                       <div className="text-lg font-black text-white/70">Decision Meter</div>
@@ -590,10 +590,10 @@ export default function App() {
 
                     <div className="mt-3">
                       <div className="relative h-3 w-full overflow-hidden rounded-full bg-white/10 ring-1 ring-white/10">
-                        {/* gradient track */}
+                        
                         <div className="absolute inset-0 bg-gradient-to-r from-emerald-400/50 via-amber-400/50 to-rose-400/50" />
 
-                        {/* Review marker */}
+                        
                         <div
                           className="absolute top-1/2 -translate-y-1/2"
                           style={{ left: `${pctReview}%` }}
@@ -602,7 +602,7 @@ export default function App() {
                           <div className="h-5 w-[2px] bg-amber-200 shadow-[0_0_12px_rgba(251,191,36,0.6)]" />
                         </div>
 
-                        {/* Block marker */}
+                        
                         <div
                           className="absolute top-1/2 -translate-y-1/2"
                           style={{ left: `${pctBlock}%` }}
@@ -611,7 +611,7 @@ export default function App() {
                           <div className="h-5 w-[2px] bg-rose-200 shadow-[0_0_12px_rgba(244,63,94,0.6)]" />
                         </div>
 
-                        {/* Final score pointer */}
+                        
                         <div
                           className="absolute top-1/2 -translate-y-1/2"
                           style={{ left: `${pctFinal}%` }}
@@ -621,7 +621,7 @@ export default function App() {
                         </div>
                       </div>
 
-                      {/* Labels */}
+                      
                       <div className="mt-3 grid grid-cols-3 text-xs text-white/75">
                         <div>
                           <span className="font-black text-emerald-200">Approve</span>
